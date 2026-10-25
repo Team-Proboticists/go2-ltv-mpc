@@ -9,7 +9,13 @@ RUN apt-get update && apt-get install -y \
     ros-humble-controller-manager \
     ros-humble-xacro \
     ros-humble-ros2-controllers \
+    git build-essential cmake \
     && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --recursive -b v0.6.3 https://github.com/osqp/osqp /tmp/osqp \
+    && cd /tmp/osqp && mkdir build && cd build \
+    && cmake .. && make -j$(nproc) && make install && ldconfig \
+    && rm -rf /tmp/osqp
 
 RUN wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg && \
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable jammy main" > /etc/apt/sources.list.d/gazebo-stable.list && \

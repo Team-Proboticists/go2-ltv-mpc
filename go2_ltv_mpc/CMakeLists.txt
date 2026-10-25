@@ -31,13 +31,13 @@ find_package(Eigen3 REQUIRED)
 
 find_path(OSQP_INCLUDE_DIR
   NAMES osqp/osqp.h
-  PATHS /usr/local/include
+  PATHS /usr/local/include /usr/include
   REQUIRED
 )
 
 find_library(OSQP_LIBRARY
   NAMES osqp
-  PATHS /usr/local/lib
+  PATHS /usr/local/lib /usr/lib
   REQUIRED
 )
 
@@ -95,5 +95,18 @@ if(BUILD_TESTING)
 
   ament_lint_auto_find_test_dependencies()
 endif()
+
+# ==========================================
+# Torque bridge node
+# ==========================================
+
+add_executable(torque_bridge_node src/torque_bridge_node.cpp)
+ament_target_dependencies(torque_bridge_node rclcpp sensor_msgs std_msgs)
+target_link_libraries(torque_bridge_node Eigen3::Eigen)
+
+install(
+  TARGETS torque_bridge_node
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 ament_package()

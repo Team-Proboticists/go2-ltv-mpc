@@ -5,9 +5,14 @@ services:
     stdin_open: true
     tty: true
     network_mode: host
+    ipc: host
+    working_dir: /home/ros2_ws
     environment:
       - DISPLAY=${DISPLAY}
-    working_dir: /home/ros2_ws
+      - QT_X11_NO_MITSHM=1
+      - GZ_RENDERING_ENGINE_BACKEND=ogre
     volumes:
       - .:/home/ros2_ws
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    devices:
+      - /dev/dri:/dev/dri
